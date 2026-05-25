@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+/* ─── Design Tokens ─────────────────────────────────────────────────────── */
+:root {
+  --bg: #080808;
+  --surface: #111111;
+  --surface-2: #1c1c1e;
+  --surface-3: #242426;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --accent: #FF4500;
+  --accent-light: #FF6B35;
+  --accent-glow: rgba(255, 69, 0, 0.3);
+  --text: #FFFFFF;
+  --text-muted: #999999;
+  --text-subtle: #555555;
+  --chrome: #94A3B8;
+  --gold: #D4AF37;
+}
+
+/* ─── Base ──────────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Grain Texture Overlay ─────────────────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.35;
+}
+
+/* ─── Typography ────────────────────────────────────────────────────────── */
+.font-display {
+  font-family: 'Oswald', sans-serif;
+}
+
+.text-display {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+
+/* ─── Accent Glow ───────────────────────────────────────────────────────── */
+.accent-glow {
+  text-shadow: 0 0 40px var(--accent-glow), 0 0 80px rgba(255,69,0,0.15);
+}
+
+.btn-glow {
+  box-shadow: 0 0 30px var(--accent-glow);
+}
+
+.btn-glow:hover {
+  box-shadow: 0 0 50px rgba(255,69,0,0.5);
+}
+
+/* ─── Glass Cards ───────────────────────────────────────────────────────── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 69, 0, 0.3);
+  box-shadow: 0 0 40px rgba(255, 69, 0, 0.08), 0 20px 60px rgba(0,0,0,0.5);
+  transform: translateY(-4px);
+}
+
+/* ─── Orange Line Divider ───────────────────────────────────────────────── */
+.orange-line::before {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: var(--accent);
+  margin-bottom: 20px;
+}
+
+/* ─── Hood Animation Scene ──────────────────────────────────────────────── */
+.hood-scene {
+  perspective: 1400px;
+  perspective-origin: 50% 60%;
+}
+
+.hood-panel {
+  transform-origin: center top;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* ─── Shimmer / Scan Line Effect ────────────────────────────────────────── */
+@keyframes scanline {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 100vh; }
+}
+
+.scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.08) 2px,
+    rgba(0,0,0,0.08) 4px
+  );
+  pointer-events: none;
+}
+
+/* ─── Orange Highlight Bar ──────────────────────────────────────────────── */
+.highlight-bar {
+  position: relative;
+}
+.highlight-bar::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ─── Section Fade In (JS-free fallback) ────────────────────────────────── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeInUp 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+/* ─── Scroll Indicator ──────────────────────────────────────────────────── */
+@keyframes bounce-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+.scroll-indicator {
+  animation: bounce-soft 2s ease-in-out infinite;
+}
+
+/* ─── Badge Shine ───────────────────────────────────────────────────────── */
+@keyframes shine {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.badge-shine {
+  background: linear-gradient(90deg, var(--surface-3), rgba(255,69,0,0.1), var(--surface-3));
+  background-size: 200% auto;
+  animation: shine 3s linear infinite;
+}
+
+/* ─── Hover Underline ───────────────────────────────────────────────────── */
+.hover-underline {
+  position: relative;
+}
+.hover-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+.hover-underline:hover::after {
+  width: 100%;
+}
+
+/* ─── Custom Scrollbar ──────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+/* ─── Reduced Motion ────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─── Mobile Nav ────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .text-display {
+    letter-spacing: -0.01em;
+  }
+}
