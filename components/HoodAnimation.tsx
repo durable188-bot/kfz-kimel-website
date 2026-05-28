@@ -15,28 +15,7 @@ export default function HoodAnimation() {
 
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // Play video when section scrolls into view
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !hasPlayed.current) {
-            hasPlayed.current = true;
-            video.currentTime = 0;
-            video.play().catch(() => {
-              // Autoplay blocked — try muted play
-              video.muted = true;
-              video.play();
-            });
-          }
-        });
-      },
-      { threshold: 0.3 }
-    );
-
-    observer.observe(section);
-
-    // Fade in text content when video ends
-    video.addEventListener("ended", () => {
+    const showText = () => {
       if (!contentRef.current) return;
       const items = contentRef.current.querySelectorAll(".anim-item");
       items.forEach((el, i) => {
@@ -45,14 +24,45 @@ export default function HoodAnimation() {
           (el as HTMLElement).style.transform = "translateY(0)";
         }, i * 150);
       });
-    });
+    };
 
-    // If reduced motion, skip to end immediately
+    // If reduced motion, show text immediately
     if (prefersReduced) {
-      video.currentTime = 999;
+      showText();
+      return;
     }
 
-    return () => observer.disconnect();
+    // Safety fallback: show text after 7s regardless of video state
+    let fallbackTimer: ReturnType<typeof setTimeout>;
+
+    video.addEventListener("ended", showText);
+    video.addEventListener("error", showText);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !hasPlayed.current) {
+            hasPlayed.current = true;
+            video.currentTime = 0;
+            video.muted = true;
+            const playPromise = video.play();
+            if (playPromise !== undefined) {
+              playPromise.catch(() => showText());
+            }
+            // Fallback: if video doesn't end within 7s, show text anyway
+            fallbackTimer = setTimeout(showText, 7000);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    observer.observe(section);
+
+    return () => {
+      observer.disconnect();
+      clearTimeout(fallbackTimer);
+    };
   }, []);
 
   return (

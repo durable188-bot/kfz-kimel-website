@@ -136,7 +136,7 @@ export default function ContactSection() {
               style={{ opacity: 0, transform: "translateY(20px)", transition: "all 0.7s cubic-bezier(0.23,1,0.32,1) 0.1s" }}
             >
               <a
-                href="https://wa.me/491520523754"
+                href="https://wa.me/4915205237540"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-4 cursor-pointer"

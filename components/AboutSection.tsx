@@ -4,10 +4,10 @@ import { useEffect, useRef } from "react";
 import { Award, Shield, Clock, Star } from "lucide-react";
 
 const BADGES = [
-  { icon: <Award size={18} />, title: "KFZ-Technikmeister", desc: "Staatlich anerkannte Meisterausbildung" },
+  { icon: <Award size={18} />, title: "KFZ-Technikmeister", desc: "Kraftfahrzeugtechnikermeister mit langjähriger Erfahrung" },
   { icon: <Shield size={18} />, title: "Unabhängiger Sachverständiger", desc: "Keine Bindung an Versicherungen oder Werkstätten" },
-  { icon: <Clock size={18} />, title: "Mo–Sa bis 20 Uhr", desc: "Auch abends und am Wochenende erreichbar" },
-  { icon: <Star size={18} />, title: "Bayreuth & Umgebung", desc: "Oberfranken, Kulmbach, Wunsiedel, Pegnitz" },
+  { icon: <Clock size={18} />, title: "Mo–Sa 8–20 Uhr", desc: "Telefonisch täglich bis 22:00 Uhr erreichbar" },
+  { icon: <Star size={18} />, title: "Bayreuth & Umgebung", desc: "Gesamter Raum Oberfranken · Kostenfreie Anfahrt" },
 ];
 
 export default function AboutSection() {
@@ -152,7 +152,7 @@ export default function AboutSection() {
                 boxShadow: "0 0 40px rgba(255,69,0,0.4)",
               }}
             >
-              15+ JAHRE ERFAHRUNG
+              KFZ-TECHNIKMEISTER
             </div>
           </div>
 
@@ -199,18 +199,18 @@ export default function AboutSection() {
                 className="text-base leading-relaxed mb-6"
                 style={{ color: "var(--text-muted)", fontFamily: "var(--font-inter)" }}
               >
-                Als staatlich ausgebildeter <strong style={{ color: "#fff" }}>KFZ-Technikmeister</strong> kenne
-                ich Fahrzeuge von Grund auf — nicht nur von der Oberfläche. Diese fundierte
-                handwerkliche Expertise unterscheidet mein Gutachten von dem eines reinen
-                Bürosachverständigen.
+                Als <strong style={{ color: "#fff" }}>Kraftfahrzeugtechnikermeister</strong> mit langjähriger
+                Erfahrung rund ums KFZ begutachte ich Ihr Fahrzeug präzise und transparent. Nach dem
+                Datenaustausch und der Begutachtung Ihres Fahrzeuges erstelle ich Ihr unabhängiges
+                Gutachten für die Versicherung oder den Privatgebrauch.
               </p>
               <p
                 className="text-base leading-relaxed mb-10"
                 style={{ color: "var(--text-muted)", fontFamily: "var(--font-inter)" }}
               >
-                Meine Gutachten sind <strong style={{ color: "#fff" }}>lückenlos dokumentiert, fotodokumentiert
-                und rechtssicher</strong>. Ob Versicherungsfall, Schadensregulierung oder privater
-                Fahrzeugkauf — Sie erhalten eine verlässliche Grundlage für alle weiteren Schritte.
+                Ich biete eine <strong style={{ color: "#fff" }}>kostenfreie Anfahrt</strong> zur Begutachtung
+                Ihres Fahrzeugs vor Ort — auch direkt bei Ihnen zuhause. Je nach Bedarf auch mit
+                Werkstattnutzung und Hebebühne möglich.
               </p>
             </div>
 
